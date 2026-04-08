@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IANEX — Inteligência que Conecta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark:     #080D28;
+      --dark2:    #0D1535;
+      --navy:     #1B2D6B;
+      --cyan:     #00C8E0;
+      --cyan-dim: #0090A6;
+      --purple:   #7B2FBE;
+      --text:     #EAF4FF;
+      --muted:    #6E8EAD;
+      --grad:     linear-gradient(130deg, #00C8E0 0%, #7B2FBE 100%);
+      --card:     rgba(27,45,107,0.13);
+      --border:   rgba(0,200,224,0.12);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ═══════════════════════════════
+       NAV
+    ═══════════════════════════════ */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:200;
+      padding: 1.1rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all .35s;
+    }
+    nav.solid {
+      background: rgba(8,13,40,.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 40px rgba(0,200,224,.06);
+      padding: .85rem 3rem;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap:.6rem;
+      text-decoration: none;
+    }
+    .nav-wordmark {
+      font-family: 'Sora', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      color: var(--text);
+    }
+    .nav-wordmark em {
+      font-style: normal;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex; gap:2.5rem; list-style:none;
+    }
+    .nav-links a {
+      color: var(--muted); text-decoration:none;
+      font-size:.88rem; font-weight:500; letter-spacing:.4px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-pill {
+      background: var(--grad);
+      color: #fff !important;
+      padding:.55rem 1.4rem !important;
+      border-radius:100px;
+      font-weight:700 !important;
+    }
+
+    /* ═══════════════════════════════
+       HERO
+    ═══════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      padding: 7rem 2rem 5rem;
+      overflow: hidden;
+    }
+
+    .glow-cyan {
+      position:absolute; width:700px; height:700px; border-radius:50%;
+      background: radial-gradient(circle, rgba(0,200,224,.10) 0%, transparent 65%);
+      top:-180px; left:-200px;
+      animation: driftA 9s ease-in-out infinite;
+      pointer-events:none;
+    }
+    .glow-purple {
+      position:absolute; width:600px; height:600px; border-radius:50%;
+      background: radial-gradient(circle, rgba(123,47,190,.11) 0%, transparent 65%);
+      bottom:-160px; right:-200px;
+      animation: driftB 11s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes driftA { 0%,100%{transform:translate(0,0)} 50%{transform:translate(50px,40px)} }
+    @keyframes driftB { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-50px,-40px)} }
+
+    .neural-bg {
+      position:absolute; inset:0; width:100%; height:100%;
+      pointer-events:none; z-index:0;
+    }
+
+    #px { position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
+
+    .hero-content {
+      position:relative; z-index:10;
+      text-align:center;
+      max-width:920px;
+      width:100%;
+    }
+
+    .logo-wrap {
+      width: min(460px, 82vw);
+      margin: 0 auto 2rem;
+      display: block;
+      filter: drop-shadow(0 0 30px rgba(0,200,224,.22));
+      animation: logoIn 1s cubic-bezier(.22,1,.36,1) forwards;
+      opacity:0;
+    }
+    @keyframes logoIn {
+      from { opacity:0; transform: translateY(-18px) scale(.96); }
+      to   { opacity:1; transform: translateY(0) scale(1); }
+    }
+
+    .tagline {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(.75rem, 2vw, .95rem);
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--cyan-dim);
+      margin-bottom: 1.4rem;
+      animation: fadeUp 1s .35s ease-out both;
+    }
+
+    .hero-h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.13;
+      margin-bottom: 1.4rem;
+      animation: fadeUp 1s .5s ease-out both;
+    }
+    .hero-h1 .hl {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-p {
+      font-size: clamp(.95rem, 2vw, 1.1rem);
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 580px;
+      margin: 0 auto 2.8rem;
+      animation: fadeUp 1s .65s ease-out both;
+    }
+
+    .cta-row {
+      display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
+      animation: fadeUp 1s .8s ease-out both;
+    }
+
+    .btn {
+      padding:.9rem 2.4rem;
+      border-radius:100px;
+      font-family:'Sora',sans-serif;
+      font-weight:700;
+      font-size:.95rem;
+      text-decoration:none;
+      letter-spacing:.4px;
+      transition: all .3s;
+      display:inline-flex; align-items:center; gap:.5rem;
+    }
+    .btn-grad {
+      background: var(--grad);
+      color:#fff;
+      box-shadow: 0 4px 28px rgba(0,200,224,.28);
+    }
+    .btn-grad:hover { transform:translateY(-3px); box-shadow: 0 10px 40px rgba(0,200,224,.45); }
+    .btn-ghost {
+      border: 1px solid rgba(0,200,224,.25);
+      color: var(--text);
+      backdrop-filter: blur(8px);
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(28px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+
+    /* ═══════════════════════════════
+       STATS
+    ═══════════════════════════════ */
+    .stats-strip {
+      background: rgba(27,45,107,.12);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+    }
+    .stats-inner {
+      max-width:1100px; margin:0 auto;
+      display:grid; grid-template-columns: repeat(3,1fr);
+      gap:2rem; text-align:center;
+    }
+    .stat-num {
+      font-family:'Sora',sans-serif;
+      font-size: clamp(2rem,4vw,2.8rem);
+      font-weight:900;
+      background: var(--grad);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .stat-lbl {
+      font-size:.85rem; color:var(--muted); margin-top:.3rem; line-height:1.4;
+    }
+
+    /* ═══════════════════════════════
+       SECTION COMMONS
+    ═══════════════════════════════ */
+    section { padding: 6.5rem 2rem; }
+    .inner  { max-width:1200px; margin:0 auto; }
+
+    .s-tag {
+      display:inline-flex; align-items:center; gap:.5rem;
+      background: rgba(0,200,224,.07);
+      border: 1px solid rgba(0,200,224,.18);
+      color: var(--cyan);
+      padding:.35rem 1rem;
+      border-radius:100px;
+      font-size:.75rem; font-weight:700;
+      letter-spacing:1.5px; text-transform:uppercase;
+      margin-bottom:1.4rem;
+    }
+    .s-title {
+      font-family:'Sora',sans-serif;
+      font-size: clamp(1.7rem,4vw,2.7rem);
+      font-weight:900; line-height:1.15;
+      margin-bottom:.9rem;
+    }
+    .s-sub {
+      color: var(--muted); font-size:1rem; line-height:1.75;
+      max-width:580px;
+    }
+
+    .rv {
+      opacity:0; transform:translateY(28px);
+      transition: opacity .7s ease-out, transform .7s ease-out;
+    }
+    .rv.in { opacity:1; transform:translateY(0); }
+    .d1 { transition-delay:.1s; }
+    .d2 { transition-delay:.2s; }
+    .d3 { transition-delay:.3s; }
+    .d4 { transition-delay:.4s; }
+
+    /* ═══════════════════════════════
+       SOBRE
+    ═══════════════════════════════ */
+    .sobre { background: var(--dark2); }
+    .sobre-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:5rem; align-items:center;
+    }
+    .sobre-list { list-style:none; margin-top:2rem; display:flex; flex-direction:column; gap:1rem; }
+    .sobre-list li {
+      display:flex; align-items:flex-start; gap:.9rem;
+      font-size:.97rem; color:var(--muted); line-height:1.65;
+    }
+    .sobre-list li .dot {
+      flex-shrink:0; width:8px; height:8px; border-radius:50%;
+      background: var(--grad); margin-top:.5rem;
+    }
+
+    .orb-ring {
+      width:300px; height:300px; border-radius:50%;
+      background: conic-gradient(from 0deg, #00C8E0, #7B2FBE, #1B2D6B 60%, #00C8E0);
+      animation: spinOrb 10s linear infinite;
+      display:flex; align-items:center; justify-content:center;
+      position:relative; margin:auto;
+    }
+    .orb-ring::before {
+      content:''; position:absolute; inset:4px;
+      border-radius:50%; background: var(--dark2);
+    }
+    .orb-center {
+      position:relative; z-index:1; text-align:center;
+    }
+    .orb-num {
+      font-family:'Sora',sans-serif;
+      font-size:2.8rem; font-weight:900;
+      background: var(--grad);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .orb-lbl { font-size:.85rem; color:var(--muted); }
+    @keyframes spinOrb { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+
+    /* ═══════════════════════════════
+       SOLUÇÕES
+    ═══════════════════════════════ */
+    .cards-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:1.4rem; margin-top:3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius:22px;
+      padding:2rem 1.8rem;
+      position:relative; overflow:hidden;
+      transition: transform .4s, border-color .4s, box-shadow .4s;
+    }
+    .card::after {
+      content:'';
+      position:absolute; top:0; left:0; right:0; height:2px;
+      background: var(--grad);
+      transform: scaleX(0); transform-origin:left;
+      transition: transform .4s;
+    }
+    .card:hover { transform:translateY(-8px); border-color:rgba(0,200,224,.3); box-shadow:0 20px 50px rgba(0,200,224,.09); }
+    .card:hover::after { transform:scaleX(1); }
+    .card-ico {
+      width:54px; height:54px; border-radius:14px;
+      background: var(--grad);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.4rem; margin-bottom:1.4rem;
+    }
+    .card-h { font-family:'Sora',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:.7rem; }
+    .card-p { color:var(--muted); font-size:.92rem; line-height:1.65; }
+
+    /* ═══════════════════════════════
+       DIFERENCIAIS
+    ═══════════════════════════════ */
+    .dif { background: var(--dark2); }
+    .dif-grid {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1.8rem; margin-top:3rem;
+    }
+    .dif-card {
+      text-align:center;
+      padding:3rem 2rem;
+      border: 1px solid var(--border);
+      border-radius:24px;
+      transition: all .4s;
+    }
+    .dif-card:hover { background: var(--card); border-color:rgba(0,200,224,.3); transform:translateY(-5px); }
+    .dif-ico { font-size:2.8rem; display:block; margin-bottom:1.4rem; }
+    .dif-h { font-family:'Sora',sans-serif; font-size:1.15rem; font-weight:700; margin-bottom:.7rem; }
+    .dif-p { color:var(--muted); font-size:.92rem; line-height:1.65; }
+
+    /* ═══════════════════════════════
+       DEPOIMENTOS
+    ═══════════════════════════════ */
+    .dep-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+      gap:1.4rem; margin-top:3rem;
+    }
+    .dep-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius:22px;
+      padding:2rem;
+      transition: border-color .3s;
+    }
+    .dep-card:hover { border-color: rgba(0,200,224,.28); }
+    .stars { color:var(--cyan); font-size:1rem; letter-spacing:3px; margin-bottom:1rem; }
+    .dep-q {
+      color:var(--muted); font-size:.93rem; line-height:1.7;
+      font-style:italic; margin-bottom:1.5rem;
+    }
+    .dep-who { display:flex; align-items:center; gap:.9rem; }
+    .dep-av {
+      width:42px; height:42px; border-radius:50%;
+      background: var(--grad);
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Sora',sans-serif; font-weight:700; font-size:.85rem;
+    }
+    .dep-name { font-family:'Sora',sans-serif; font-size:.93rem; font-weight:700; }
+    .dep-role { font-size:.78rem; color:var(--muted); }
+
+    /* ═══════════════════════════════
+       CTA FINAL
+    ═══════════════════════════════ */
+    .cta-sec {
+      background: linear-gradient(135deg,rgba(0,200,224,.06),rgba(123,47,190,.06));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align:center;
+    }
+    .cta-sec .s-sub { margin: 0 auto 2.5rem; }
+
+    /* ═══════════════════════════════
+       FOOTER
+    ═══════════════════════════════ */
+    footer { padding:3.5rem 2rem 2rem; }
+    .footer-grid {
+      max-width:1200px; margin:0 auto;
+      display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+      gap:3rem; padding-bottom:2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-brand p {
+      color:var(--muted); font-size:.88rem; line-height:1.7;
+      margin-top:1rem; max-width:270px;
+    }
+    .footer-col h5 {
+      font-family:'Sora',sans-serif;
+      font-size:.78rem; font-weight:700;
+      letter-spacing:1.5px; text-transform:uppercase;
+      color:var(--text); margin-bottom:1.2rem;
+    }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:.65rem; }
+    .footer-col ul a {
+      color:var(--muted); text-decoration:none; font-size:.88rem; transition:color .2s;
+    }
+    .footer-col ul a:hover { color:var(--cyan); }
+    .footer-bottom {
+      max-width:1200px; margin:1.5rem auto 0;
+      display:flex; justify-content:space-between; align-items:center;
+      font-size:.82rem; color:var(--muted);
+    }
+
+    /* ═══════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════ */
+    @media (max-width:900px) {
+      nav { padding:1rem 1.5rem; }
+      nav.solid { padding:.8rem 1.5rem; }
+      .nav-links { display:none; }
+      .sobre-grid { grid-template-columns:1fr; }
+      .orb-ring { display:none; }
+      .dif-grid { grid-template-columns:1fr 1fr; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:600px) {
+      .stats-inner { grid-template-columns:1fr; }
+      .dif-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr; }
+      .footer-bottom { flex-direction:column; gap:.5rem; text-align:center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-brand" href="#">
+    <img src="logo-ianex3.png" alt="IANEX" style="height:38px; width:auto; display:block;" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#solucoes">Soluções</a></li>
+    <li><a href="#diferenciais">Diferenciais</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato" class="nav-pill">Falar com Especialista</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="glow-cyan"></div>
+  <div class="glow-purple"></div>
+
+  <!-- Neural SVG background -->
+  <svg class="neural-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#00C8E0"/>
+        <stop offset="100%" stop-color="#7B2FBE"/>
+      </linearGradient>
+    </defs>
+    <g opacity="0.15" stroke="url(#bg-grad)" stroke-width="1" fill="none">
+      <line x1="80"  y1="120" x2="280" y2="310"/>
+      <line x1="280" y1="310" x2="580" y2="180"/>
+      <line x1="580" y1="180" x2="870" y2="380"/>
+      <line x1="870" y1="380" x2="1150" y2="220"/>
+      <line x1="1150" y1="220" x2="1400" y2="430"/>
+      <line x1="180" y1="490" x2="480" y2="590"/>
+      <line x1="480" y1="590" x2="780" y2="470"/>
+      <line x1="780" y1="470" x2="1080" y2="680"/>
+      <line x1="280" y1="310" x2="180" y2="490"/>
+      <line x1="580" y1="180" x2="480" y2="590"/>
+      <line x1="870" y1="380" x2="780" y2="470"/>
+      <line x1="1150" y1="220" x2="1080" y2="680"/>
+      <line x1="80"   y1="120" x2="40"  y2="380"/>
+      <line x1="40"   y1="380" x2="180" y2="490"/>
+      <line x1="1400" y1="430" x2="1360" y2="680"/>
+      <line x1="1080" y1="680" x2="1360" y2="680"/>
+      <line x1="380"  y1="790" x2="680" y2="745"/>
+      <line x1="680"  y1="745" x2="980" y2="790"/>
+      <line x1="480"  y1="590" x2="380" y2="790"/>
+      <line x1="780"  y1="470" x2="680" y2="745"/>
+      <line x1="1080" y1="680" x2="980" y2="790"/>
+      <line x1="140"  y1="60"  x2="680" y2="420" stroke-width="0.5" opacity="0.5"/>
+      <line x1="1300" y1="80"  x2="580" y2="580" stroke-width="0.5" opacity="0.5"/>
+      <line x1="720"  y1="40"  x2="200" y2="680" stroke-width="0.5" opacity="0.4"/>
+      <line x1="900"  y1="860" x2="1350" y2="200" stroke-width="0.5" opacity="0.4"/>
+    </g>
+    <g fill="#00C8E0">
+      <circle cx="80"  cy="120"  r="5"   opacity="0.7"/>
+      <circle cx="280" cy="310"  r="5"   opacity="0.7"/>
+      <circle cx="580" cy="180"  r="5"   opacity="0.65"/>
+      <circle cx="40"  cy="380"  r="3.5" opacity="0.5"/>
+      <circle cx="180" cy="490"  r="4"   opacity="0.55"/>
+      <circle cx="480" cy="590"  r="4"   opacity="0.55"/>
+      <circle cx="380" cy="790"  r="3"   opacity="0.45"/>
+      <circle cx="680" cy="745"  r="3.5" opacity="0.5"/>
+    </g>
+    <g fill="#7B2FBE">
+      <circle cx="870"  cy="380" r="5"   opacity="0.7"/>
+      <circle cx="1150" cy="220" r="5"   opacity="0.7"/>
+      <circle cx="1400" cy="430" r="5"   opacity="0.65"/>
+      <circle cx="780"  cy="470" r="4"   opacity="0.55"/>
+      <circle cx="1080" cy="680" r="4"   opacity="0.55"/>
+      <circle cx="1360" cy="680" r="3.5" opacity="0.5"/>
+      <circle cx="980"  cy="790" r="3"   opacity="0.45"/>
+    </g>
+    <circle cx="580" cy="180" r="5" fill="none" stroke="#00C8E0" stroke-width="1.5" opacity="0">
+      <animate attributeName="r" values="5;28;5" dur="3.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0;0.5" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="870" cy="380" r="5" fill="none" stroke="#7B2FBE" stroke-width="1.5" opacity="0">
+      <animate attributeName="r" values="5;28;5" dur="4.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0;0.5" dur="4.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="480" cy="590" r="4" fill="none" stroke="#00C8E0" stroke-width="1" opacity="0">
+      <animate attributeName="r" values="4;22;4" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0;0.4" dur="5s" repeatCount="indefinite"/>
+    </circle>
+  </svg>
+
+  <canvas id="px"></canvas>
+
+  <div class="hero-content">
+    <img class="logo-wrap" src="logo-ianex3.png" alt="IANEX — Inteligência que Conecta" />
+
+    <p class="tagline">Automação de IA para PMEs</p>
+    <h1 class="hero-h1">
+      Processos que se movem<br>enquanto <span class="hl">você foca no que importa</span>
+    </h1>
+    <p class="hero-p">
+      A IANEX conecta inteligência artificial às operações da sua empresa —
+      reduzindo custos, acelerando resultados e liberando seu time para crescer.
+    </p>
+    <div class="cta-row">
+      <a href="#contato" class="btn btn-grad">Conheça nossas soluções →</a>
+      <a href="#sobre"   class="btn btn-ghost">Saiba mais</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="rv">
+      <div class="stat-num" data-count="200" data-prefix="+">+200</div>
+      <div class="stat-lbl">Empresas automatizadas</div>
+    </div>
+    <div class="rv d1">
+      <div class="stat-num" data-count="40" data-suffix="%">40%</div>
+      <div class="stat-lbl">Redução média de custos operacionais</div>
+    </div>
+    <div class="rv d2">
+      <div class="stat-num" data-count="98" data-suffix="%">98%</div>
+      <div class="stat-lbl">Satisfação dos clientes</div>
+    </div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="inner">
+    <div class="sobre-grid">
+      <div>
+        <span class="s-tag rv">◆ Sobre a IANEX</span>
+        <h2 class="s-title rv">IA acessível para quem<br>constrói o Brasil</h2>
+        <p class="s-sub rv">
+          A IANEX nasceu com uma missão clara: levar o poder da inteligência artificial para
+          pequenas e médias empresas que querem crescer de forma inteligente, eficiente e sustentável.
+          Sem complexidade, sem burocracia — só resultados.
+        </p>
+        <ul class="sobre-list rv">
+          <li><span class="dot"></span>Automação de processos repetitivos com modelos de IA de última geração</li>
+          <li><span class="dot"></span>Integração com os sistemas que sua empresa já utiliza</li>
+          <li><span class="dot"></span>Implementação rápida, sem necessidade de equipe técnica interna</li>
+          <li><span class="dot"></span>Suporte humanizado e acompanhamento contínuo de resultados</li>
+        </ul>
+      </div>
+      <div class="rv d1">
+        <div class="orb-ring">
+          <div class="orb-center">
+            <div class="orb-num">IA</div>
+            <div class="orb-lbl">para PMEs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÕES -->
+<section id="solucoes">
+  <div class="inner">
+    <div style="text-align:center">
+      <span class="s-tag rv">◆ Nossas Soluções</span>
+      <h2 class="s-title rv">O que a IANEX faz pela sua empresa</h2>
+      <p class="s-sub rv" style="margin:0 auto">
+        Cada solução foi desenhada para resolver problemas reais — com resultados rápidos e mensuráveis.
+      </p>
+    </div>
+    <div class="cards-grid">
+      <a class="card rv" href="atendimento.html" target="_blank" style="text-decoration:none;color:inherit;cursor:pointer">
+        <div class="card-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/><rect x="9" y="2" width="6" height="2" rx="1"/><line x1="12" y1="2" x2="12" y2="5"/></svg></div>
+        <div class="card-h">Automação de Atendimento</div>
+        <div class="card-p">Chatbots inteligentes que atendem 24/7 via WhatsApp, Instagram e site — com a personalidade da sua marca e compreensão de contexto real.</div>
+        <div style="margin-top:1.2rem;font-family:'Sora',sans-serif;font-size:.8rem;font-weight:600;color:var(--cyan);display:flex;align-items:center;gap:.4rem">Saiba mais →</div>
+      </a>
+      <a class="card rv d1" href="integracao.html" target="_blank" style="text-decoration:none;color:inherit;cursor:pointer">
+        <div class="card-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+        <div class="card-h">Integração de Sistemas</div>
+        <div class="card-p">Conecte CRM, ERP, e-commerce e marketing em fluxos automatizados. Elimine retrabalho manual e erros de sincronização de dados.</div>
+        <div style="margin-top:1.2rem;font-family:'Sora',sans-serif;font-size:.8rem;font-weight:600;color:var(--cyan);display:flex;align-items:center;gap:.4rem">Saiba mais →</div>
+      </a>
+      <a class="card rv d2" href="conversacional.html" target="_blank" style="text-decoration:none;color:inherit;cursor:pointer">
+        <div class="card-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="9" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="15" y1="10" x2="15" y2="10"/></svg></div>
+        <div class="card-h">IA Conversacional</div>
+        <div class="card-p">Assistentes com compreensão contextual profunda para vendas, suporte técnico e qualificação automática de leads em tempo real.</div>
+        <div style="margin-top:1.2rem;font-family:'Sora',sans-serif;font-size:.8rem;font-weight:600;color:var(--cyan);display:flex;align-items:center;gap:.4rem">Saiba mais →</div>
+      </a>
+      <a class="card rv d3" href="relatorios.html" target="_blank" style="text-decoration:none;color:inherit;cursor:pointer">
+        <div class="card-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div>
+        <div class="card-h">Relatórios Inteligentes</div>
+        <div class="card-p">Dashboards e insights automáticos via IA — tome decisões baseadas em dados precisos sem precisar de analistas dedicados.</div>
+        <div style="margin-top:1.2rem;font-family:'Sora',sans-serif;font-size:.8rem;font-weight:600;color:var(--cyan);display:flex;align-items:center;gap:.4rem">Saiba mais →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="dif" id="diferenciais">
+  <div class="inner">
+    <div style="text-align:center">
+      <span class="s-tag rv">◆ Por que a IANEX?</span>
+      <h2 class="s-title rv">Tecnologia que faz diferença</h2>
+    </div>
+    <div class="dif-grid">
+      <div class="dif-card rv">
+        <span class="dif-ico"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="url(#dg1)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="dg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C8E0"/><stop offset="100%" stop-color="#7B2FBE"/></linearGradient></defs><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><circle cx="15" cy="9" r="1.5"/><circle cx="9" cy="15" r="1.5"/><circle cx="15" cy="15" r="1.5"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg></span>
+        <div class="dif-h">Tecnologia de Ponta</div>
+        <div class="dif-p">Utilizamos os modelos de IA mais avançados do mercado, sempre atualizados para garantir o melhor desempenho para o seu negócio.</div>
+      </div>
+      <div class="dif-card rv d1">
+        <span class="dif-ico"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="url(#dg2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="dg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C8E0"/><stop offset="100%" stop-color="#7B2FBE"/></linearGradient></defs><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
+        <div class="dif-h">Suporte Dedicado</div>
+        <div class="dif-p">Um time especializado acompanha cada etapa da implementação e está disponível para garantir que você extraia o máximo de cada solução.</div>
+      </div>
+      <div class="dif-card rv d2">
+        <span class="dif-ico"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="url(#dg3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="dg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C8E0"/><stop offset="100%" stop-color="#7B2FBE"/></linearGradient></defs><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+        <div class="dif-h">Resultados Mensuráveis</div>
+        <div class="dif-p">Você vê e comprova o impacto com métricas claras, relatórios detalhados e ROI comprovado em semanas, não meses.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="inner">
+    <div style="text-align:center">
+      <span class="s-tag rv">◆ Depoimentos</span>
+      <h2 class="s-title rv">Quem já conectou com a inteligência</h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card rv">
+        <div class="stars">★★★★★</div>
+        <p class="dep-q">"A IANEX transformou nosso atendimento. Reduzimos 60% das perguntas repetitivas e o time agora foca no que realmente importa para o crescimento."</p>
+        <div class="dep-who">
+          <div class="dep-av">MR</div>
+          <div>
+            <div class="dep-name">Marina Rodrigues</div>
+            <div class="dep-role">CEO — Bella Moda Boutique</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card rv d1">
+        <div class="stars">★★★★★</div>
+        <p class="dep-q">"Implementaram em menos de 2 semanas e no primeiro mês já vimos resultados reais. A integração entre nosso e-commerce e CRM finalmente funciona."</p>
+        <div class="dep-who">
+          <div class="dep-av">CS</div>
+          <div>
+            <div class="dep-name">Carlos Souza</div>
+            <div class="dep-role">Diretor — TechSupply Distribuidora</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card rv d2">
+        <div class="stars">★★★★★</div>
+        <p class="dep-q">"Os relatórios inteligentes nos deram uma visão que nunca tivemos antes. Decisões mais rápidas e assertivas — o ROI apareceu no segundo mês."</p>
+        <div class="dep-who">
+          <div class="dep-av">AF</div>
+          <div>
+            <div class="dep-name">Ana Figueiredo</div>
+            <div class="dep-role">Sócia — Clínica Estética Radiance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-sec" id="contato">
+  <div class="inner" style="text-align:center">
+    <span class="s-tag rv" style="justify-content:center">◆ Comece Agora</span>
+    <h2 class="s-title rv">Pronto para automatizar<br>seu negócio?</h2>
+    <p class="s-sub rv">Fale com um especialista da IANEX e descubra em minutos quais processos da sua empresa podem ser automatizados hoje.</p>
+    <div class="cta-row rv">
+      <a href="#" class="btn btn-grad">Falar com Especialista →</a>
+      <a href="#" class="btn btn-ghost">Ver demonstração</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="logo-ianex3.png" alt="IANEX" style="height:52px; width:auto; display:block;" />
+      <p>Inteligência artificial acessível para pequenas e médias empresas que querem crescer de forma inteligente e sustentável.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Soluções</h5>
+      <ul>
+        <li><a href="#">Automação de Atendimento</a></li>
+        <li><a href="#">Integração de Sistemas</a></li>
+        <li><a href="#">IA Conversacional</a></li>
+        <li><a href="#">Relatórios Inteligentes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Empresa</h5>
+      <ul>
+        <li><a href="#">Sobre nós</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contato</h5>
+      <ul>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">contato@ianex.com.br</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 IANEX — Inteligência que Conecta</span>
+    <span>Política de Privacidade · Termos de Uso</span>
+  </div>
+</footer>
+
+<script>
+/* NAV scroll */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('solid', window.scrollY > 40);
+});
+
+/* Scroll reveal */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* Counter animation */
+function animCount(el) {
+  const target = +el.dataset.count;
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  let cur = 0;
+  const step = target / 55;
+  const t = setInterval(() => {
+    cur = Math.min(cur + step, target);
+    el.textContent = prefix + Math.floor(cur) + suffix;
+    if (cur >= target) clearInterval(t);
+  }, 22);
+}
+const statsIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('[data-count]').forEach(animCount);
+      statsIO.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+const strip = document.querySelector('.stats-strip');
+if (strip) statsIO.observe(strip);
+
+/* Particle canvas */
+const canvas = document.getElementById('px');
+const ctx    = canvas.getContext('2d');
+let W, H;
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const pts = Array.from({ length: 65 }, () => ({
+  x:  Math.random() * window.innerWidth,
+  y:  Math.random() * window.innerHeight,
+  vx: (Math.random() - .5) * .35,
+  vy: (Math.random() - .5) * .35,
+  r:  Math.random() * 1.8 + .8,
+  c:  Math.random() > .5 ? [0,200,224] : [123,47,190],
+  a:  Math.random() * .35 + .08,
+}));
+
+(function draw() {
+  ctx.clearRect(0, 0, W, H);
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    for (let j = i + 1; j < pts.length; j++) {
+      const q = pts[j];
+      const dx = p.x - q.x, dy = p.y - q.y;
+      const d = Math.sqrt(dx*dx + dy*dy);
+      if (d < 140) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.strokeStyle = `rgba(0,200,224,${.07 * (1 - d/140)})`;
+        ctx.lineWidth = .5;
+        ctx.stroke();
+      }
+    }
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${p.c[0]},${p.c[1]},${p.c[2]},${p.a})`;
+    ctx.fill();
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

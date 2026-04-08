@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integração de Sistemas — IANEX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root{--dark:#080D28;--dark2:#0D1535;--cyan:#00C8E0;--purple:#7B2FBE;--text:#EAF4FF;--muted:#6E8EAD;--grad:linear-gradient(130deg,#00C8E0 0%,#7B2FBE 100%);--border:rgba(0,200,224,0.12);--card:rgba(27,45,107,0.13)}
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--text);overflow-x:hidden}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 3rem;display:flex;align-items:center;justify-content:space-between;background:rgba(8,13,40,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+    .nav-logo img{height:36px;width:auto;display:block}
+    .nav-back{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;display:flex;align-items:center;gap:.5rem;transition:color .2s}
+    .nav-back:hover{color:var(--cyan)}
+    .nav-cta{background:var(--grad);color:#fff;padding:.55rem 1.4rem;border-radius:100px;font-family:'Sora',sans-serif;font-weight:700;font-size:.88rem;text-decoration:none;transition:opacity .2s}
+    .nav-cta:hover{opacity:.85}
+    .hero{min-height:60vh;display:flex;align-items:center;justify-content:center;padding:9rem 2rem 5rem;position:relative;overflow:hidden;text-align:center}
+    .hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(123,47,190,.1) 0%,transparent 65%);top:-150px;left:50%;transform:translateX(-50%);pointer-events:none}
+    .hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,200,224,.07);border:1px solid rgba(0,200,224,.18);color:var(--cyan);padding:.35rem 1rem;border-radius:100px;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.5rem}
+    .hero h1{font-family:'Sora',sans-serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:900;line-height:1.13;margin-bottom:1.2rem}
+    .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero p{font-size:1.1rem;color:var(--muted);max-width:620px;margin:0 auto;line-height:1.75}
+    .hero-icon{width:80px;height:80px;border-radius:22px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;box-shadow:0 8px 40px rgba(123,47,190,.3)}
+    section{padding:5rem 2rem}
+    .inner{max-width:1100px;margin:0 auto}
+    .s-title{font-family:'Sora',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;margin-bottom:1rem}
+    .s-sub{color:var(--muted);font-size:1rem;line-height:1.75;max-width:700px}
+    .benefits{background:var(--dark2)}
+    .benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem;margin-top:3rem}
+    .benefit-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;transition:border-color .3s,transform .3s}
+    .benefit-card:hover{border-color:rgba(0,200,224,.3);transform:translateY(-4px)}
+    .benefit-icon{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+    .benefit-h{font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.5rem}
+    .benefit-p{color:var(--muted);font-size:.9rem;line-height:1.6}
+    .steps-list{display:flex;flex-direction:column;gap:1.8rem;margin-top:3rem;max-width:760px}
+    .step{display:flex;gap:1.5rem;align-items:flex-start}
+    .step-num{flex-shrink:0;width:44px;height:44px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:900;font-size:.95rem}
+    .step-text h4{font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.4rem}
+    .step-text p{color:var(--muted);font-size:.92rem;line-height:1.6}
+    .results{background:var(--dark2)}
+    .results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem;text-align:center}
+    .result-num{font-family:'Sora',sans-serif;font-size:2.8rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .result-lbl{color:var(--muted);font-size:.88rem;margin-top:.3rem}
+    .cta-sec{text-align:center;background:linear-gradient(135deg,rgba(0,200,224,.06),rgba(123,47,190,.06));border-top:1px solid var(--border)}
+    .btn{padding:.9rem 2.4rem;border-radius:100px;font-family:'Sora',sans-serif;font-weight:700;font-size:.95rem;text-decoration:none;transition:all .3s;display:inline-flex;align-items:center;gap:.5rem}
+    .btn-grad{background:var(--grad);color:#fff;box-shadow:0 4px 28px rgba(0,200,224,.28)}
+    .btn-grad:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(0,200,224,.45)}
+    .btn-ghost{border:1px solid rgba(0,200,224,.25);color:var(--text)}
+    .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+    .cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+
+    /* Sistemas conectados visual */
+    .systems-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-top:3rem}
+    .sys-badge{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.2rem 1rem;text-align:center;font-family:'Sora',sans-serif;font-weight:600;font-size:.88rem;color:var(--text);transition:border-color .3s}
+    .sys-badge:hover{border-color:var(--cyan)}
+    .sys-dot{width:10px;height:10px;border-radius:50%;background:var(--grad);margin:0 auto .8rem}
+
+    .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease-out,transform .7s ease-out}
+    .rv.in{opacity:1;transform:translateY(0)}
+    .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+    @media(max-width:768px){nav{padding:1rem 1.5rem}.results-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><a href="index.html"><img src="logo-ianex3.png" alt="IANEX" /></a></div>
+  <a href="index.html" class="nav-back">← Voltar ao site</a>
+  <a href="index.html#contato" class="nav-cta">Falar com Especialista</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div>
+    <div class="hero-icon">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+      </svg>
+    </div>
+    <div class="hero-tag">◆ Nossas Soluções</div>
+    <h1>Integração de<br><em>Sistemas</em></h1>
+    <p>Conecte todas as ferramentas da sua empresa em um único fluxo automatizado — sem retrabalho, sem erros, sem perda de dados.</p>
+  </div>
+</section>
+
+<!-- SISTEMAS -->
+<section>
+  <div class="inner">
+    <div class="s-title rv">Conectamos os sistemas que você já usa</div>
+    <p class="s-sub rv">Não é necessário trocar nenhuma ferramenta. Integramos o que você tem para que tudo funcione junto.</p>
+    <div class="systems-grid">
+      <div class="sys-badge rv"><div class="sys-dot"></div>CRM</div>
+      <div class="sys-badge rv d1"><div class="sys-dot"></div>ERP</div>
+      <div class="sys-badge rv d2"><div class="sys-dot"></div>E-commerce</div>
+      <div class="sys-badge rv d3"><div class="sys-dot"></div>WhatsApp API</div>
+      <div class="sys-badge rv"><div class="sys-dot"></div>E-mail Marketing</div>
+      <div class="sys-badge rv d1"><div class="sys-dot"></div>Planilhas</div>
+      <div class="sys-badge rv d2"><div class="sys-dot"></div>Marketplace</div>
+      <div class="sys-badge rv d3"><div class="sys-dot"></div>Financeiro</div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="benefits">
+  <div class="inner">
+    <div class="s-title rv">O que a integração resolve?</div>
+    <p class="s-sub rv">Sistemas desconectados custam tempo, dinheiro e oportunidades. A integração elimina esses gargalos de uma vez.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card rv">
+        <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div class="benefit-h">Fim do retrabalho manual</div>
+        <div class="benefit-p">Elimine a transferência manual de dados entre sistemas — pedidos, clientes e estoque sincronizados automaticamente.</div>
+      </div>
+      <div class="benefit-card rv d1">
+        <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <div class="benefit-h">Zero erros de digitação</div>
+        <div class="benefit-p">Dados inseridos uma vez fluem automaticamente para todos os sistemas conectados, eliminando inconsistências.</div>
+      </div>
+      <div class="benefit-card rv d2">
+        <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div class="benefit-h">Visão unificada do negócio</div>
+        <div class="benefit-p">Todos os dados da empresa em um só lugar — vendas, estoque, clientes e financeiro sem precisar alternar entre sistemas.</div>
+      </div>
+      <div class="benefit-card rv">
+        <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="benefit-h">Processos mais rápidos</div>
+        <div class="benefit-p">Operações que levavam horas passam a acontecer em segundos — do pedido à nota fiscal, do lead ao CRM.</div>
+      </div>
+      <div class="benefit-card rv d1">
+        <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="benefit-h">Segurança de dados</div>
+        <div class="benefit-p">Integrações com criptografia e controle de acesso, garantindo que dados sensíveis da empresa fiquem protegidos.</div>
+      </div>
+      <div class="benefit-card rv d2">
+        <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+        <div class="benefit-h">Crescimento sem atrito</div>
+        <div class="benefit-p">A estrutura integrada acompanha o crescimento do seu negócio sem precisar refazer processos do zero.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section>
+  <div class="inner">
+    <div class="s-title rv">Como fazemos a integração?</div>
+    <div class="steps-list">
+      <div class="step rv">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h4>Diagnóstico dos sistemas atuais</h4>
+          <p>Mapeamos todos os softwares e ferramentas em uso, identificando pontos de atrito, retrabalho e oportunidades de automação.</p>
+        </div>
+      </div>
+      <div class="step rv d1">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h4>Desenho do fluxo integrado</h4>
+          <p>Criamos o mapa de integração ideal para o seu negócio — definindo o que se conecta com o quê e como os dados fluem.</p>
+        </div>
+      </div>
+      <div class="step rv d2">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h4>Implementação e testes</h4>
+          <p>Configuramos as integrações em ambiente de teste antes de ativar — garantindo que tudo funcione sem interromper sua operação.</p>
+        </div>
+      </div>
+      <div class="step rv d3">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <h4>Ativação e suporte contínuo</h4>
+          <p>Acompanhamos a ativação ao vivo e mantemos monitoramento constante para garantir a estabilidade das integrações.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="results">
+  <div class="inner" style="text-align:center">
+    <div class="s-title rv">Impacto real nas operações</div>
+    <div class="results-grid">
+      <div class="rv"><div class="result-num">80%</div><div class="result-lbl">Menos tempo em tarefas manuais</div></div>
+      <div class="rv d1"><div class="result-num">2x</div><div class="result-lbl">Mais velocidade nos processos internos</div></div>
+      <div class="rv d2"><div class="result-num">0</div><div class="result-lbl">Erros de sincronização entre sistemas</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="inner">
+    <div class="s-title rv">Sua empresa mais conectada a partir de hoje</div>
+    <p class="s-sub rv" style="margin:0 auto;text-align:center">Fale com um especialista e descubra quais integrações vão transformar a operação da sua empresa.</p>
+    <div class="cta-row rv">
+      <a href="index.html#contato" class="btn btn-grad">Quero integrar meus sistemas →</a>
+      <a href="index.html" class="btn btn-ghost">← Voltar ao site</a>
+    </div>
+  </div>
+</section>
+
+<script>
+const io = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('in') }), {threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
